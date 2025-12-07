@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Терминал управления</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #000;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .terminal {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .prompt {
+            color: #00ff00;
+        }
+        .input-line {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .cursor {
+            animation: blink 1s infinite;
+            background: #00ff00;
+            width: 8px;
+            height: 20px;
+            margin-left: 5px;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        #output {
+            margin-top: 30px;
+            line-height: 1.5;
+        }
+        .system {
+            color: #66ccff;
+        }
+        .warning {
+            color: #ff9900;
+        }
+        .success {
+            color: #00ff00;
+        }
+        .error {
+            color: #ff3300;
+        }
+        input {
+            background: transparent;
+            border: none;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            width: 300px;
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal">
+        <div class="system">=== ТЕРМИНАЛ УПРАВЛЕНИЯ ИССЛЕДОВАНИЕМ v4.2 ===</div>
+        <div class="system">Загрузка профиля участника...</div>
+        <div class="success">✓ Сессия: #<span id="sessionId"></span></div>
+        <div class="success">✓ Фазы 1-3 завершены</div>
+        <div class="warning">⚠ Требуется код подтверждения для доступа к результатам</div>
+        
+        <div class="input-line">
+            <span class="prompt">Введите код доступа (обратная последовательность из фазы 2) > </span>
+            <input type="text" id="command" autofocus>
+            <div class="cursor"></div>
+        </div>
+        
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Генератор "сессии"
+        document.getElementById('sessionId').textContent = 
+            Math.random().toString(36).substr(2, 6).toUpperCase();
+        
+        const commandInput = document.getElementById('command');
+        const output = document.getElementById('output');
+        
+        commandInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toUpperCase();
+                output.innerHTML += `<div class="prompt">> ${cmd}</div>`;
+                
+                if (cmd === '5E') {  // Обратная последовательность E5
+                    output.innerHTML += `<div class="success">✓ Код принят. Инициализация финального анализа...</div>`;
+                    output.innerHTML += `<div class="system">[1/3] Агрегация данных...</div>`;
+                    output.innerHTML += `<div class="system">[2/3] Калибровка показателей...</div>`;
+                    output.innerHTML += `<div class="system">[3/3] Генерация отчета...</div>`;
+                    
+                    setTimeout(() => {
+                        output.innerHTML += `<div class="success">✓ Анализ завершен. <a href="analysis.html" style="color:#00ff00;">Перейти к результатам</a></div>`;
+                    }, 2000);
+                } else {
+                    output.innerHTML += `<div class="error">✗ Неверный код. Введите обратную последовательность последнего элемента из фазы 2</div>`;
+                    output.innerHTML += `<div class="system">Пример: если последний элемент был "X9", код будет "9X"</div>`;
+                }
+                
+                this.value = '';
+            }
+        });
+        
+        // Автоподсказка через консоль
+        console.log('%c[TERMINAL] Подсказка: обратная последовательность E5', 'color: #666');
+    </script>
+</body>
+</html>

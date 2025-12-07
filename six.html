@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фаза 2: Анализ последовательностей</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .sequence-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            font-family: 'Monaco', monospace;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .continue-btn {
+            display: inline-block;
+            background: white;
+            color: #764ba2;
+            padding: 14px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+        .continue-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        .time-spent {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress">
+            <span>Фаза 1 ✓</span>
+            <span>Фаза 2 •••</span>
+            <span>Фаза 3 ⸰⸰⸰</span>
+            <span>Анализ ⸰⸰⸰</span>
+        </div>
+        
+        <h1>Анализ последовательностей</h1>
+        <p>Изучите представленную последовательность. Определите следующий элемент 
+        на основе выявленного паттерна.</p>
+        
+        <div class="sequence-box">
+            <p>A1 → B2 → C3 → D4 → <span style="color: #ffd700;">?</span></p>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+            Подсказка: каждый шаг увеличивает позицию в алфавите и числовой ряд на 1.</p>
+        </div>
+        
+        <p>Введите следующий элемент (например, "X5"):</p>
+        <input type="text" id="sequenceAnswer" style="
+            padding: 12px;
+            width: 200px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            text-align: center;
+        ">
+        <button onclick="checkSequence()" style="
+            padding: 12px 24px;
+            background: #ffd700;
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            margin-left: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        ">Проверить</button>
+        
+        <p id="sequenceResult" style="margin-top: 15px;"></p>
+        
+        <div id="nextStep" style="display: none; margin-top: 30px;">
+            <p>Паттерн распознан. Продолжайте исследование:</p>
+            <a href="authority.html" class="continue-btn">Перейти к фазе 3 →</a>
+        </div>
+        
+        <div class="time-spent" id="timer">
+            Время, затраченное на исследование: 0:00
+        </div>
+    </div>
+
+    <script>
+        // Таймер невозвратных затрат
+        const startTime = parseInt(localStorage.getItem('study_start')) || Date.now();
+        
+        function updateTimer() {
+            const now = Date.now();
+            const seconds = Math.floor((now - startTime) / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            document.getElementById('timer').textContent = 
+                `Время, затраченное на исследование: ${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+        
+        function checkSequence() {
+            const answer = document.getElementById('sequenceAnswer').value.toUpperCase();
+            const result = document.getElementById('sequenceResult');
+            
+            if (answer === 'E5') {
+                result.innerHTML = '<span style="color: #4cd964;">✓ Паттерн распознан верно. Последовательность подтверждает гипотезу о линейном прогрессе.</span>';
+                document.getElementById('nextStep').style.display = 'block';
+                
+                // Сохраняем "прогресс"
+                localStorage.setItem('phase2_complete', 'true');
+            } else {
+                result.innerHTML = '<span style="color: #ff3b30;">✗ Неверно. Обратите внимание на двойную прогрессию: алфавитную и числовую.</span>';
+            }
+        }
+        
+        // Психологическое давление: показываем, что другие "участники" прошли дальше
+        setTimeout(() => {
+            console.log('%c[SYSTEM] 87% участников успешно определили паттерн', 'color: #4cd964');
+        }, 10000);
+    </script>
+</body>
+</html>

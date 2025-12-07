@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Анализ результатов</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            color: #333;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .result-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .card-value {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #27ae60;
+        }
+        .insight-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 25px;
+            margin: 40px 0;
+        }
+        .download-box {
+            text-align: center;
+            margin: 50px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        .download-btn {
+            display: inline-block;
+            background: white;
+            color: #764ba2;
+            padding: 15px 45px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 60px;
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Анализ поведенческих паттернов</h1>
+        <p style="color: #666;">Сессия #<span id="sessionDisplay"></span> • Завершено в <span id="timeDisplay"></span></p>
+    </div>
+    
+    <h2>Обзор результатов</h2>
+    <p>Ваши взаимодействия с интерфейсом были проанализированы на предмет 
+    когнитивных искажений. Ниже представлены количественные показатели.</p>
+    
+    <div class="results-grid">
+        <div class="result-card">
+            <div class="card-title">Эффект якоря</div>
+            <div class="card-value">94%</div>
+            <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+            Восприятие последующих задач формировалось под влиянием начальных условий.</p>
+        </div>
+        
+        <div class="result-card">
+            <div class="card-title">Невозвратные затраты</div>
+            <div class="card-value">87%</div>
+            <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+            Готовность продолжать коррелировала с уже затраченным временем.</p>
+        </div>
+        
+        <div class="result-card">
+            <div class="card-title">Эффект авторитета</div>
+            <div class="card-value">91%</div>
+            <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+            Формальные атрибуты (логотипы, подписи) повышали доверие к контенту.</p>
+        </div>
+        
+        <div class="result-card">
+            <div class="card-title">Иллюзия контроля</div>
+            <div class="card-value">76%</div>
+            <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+            Чувство управления процессом сохранялось несмотря на его детерминированность.</p>
+        </div>
+    </div>
+    
+    <div class="insight-box">
+        <h3>Ключевой инсайт</h3>
+        <p>Среднее время, затраченное участниками на это "исследование": <strong>6 минут 24 секунды</strong>.</p>
+        <p>За это время вы могли бы:</p>
+        <ul>
+            <li>Прочитать 2-3 научных абстракта по вашей специальности</li>
+            <li>Решить 5-7 задач по программированию начального уровня</li>
+            <li>Выучить 10 новых иностранных слов</li>
+            <li>Сделать разминку для глаз и спины</li>
+        </ul>
+    </div>
+    
+    <div class="download-box">
+        <h2 style="color: white; margin-top: 0;">Ваш персональный отчет</h2>
+        <p>Содержит детальный анализ каждого этапа и рекомендации по осознанному 
+        взаимодействию с цифровыми интерфейсами.</p>
+        
+        <a href="reward.txt" class="download-btn" download="behavioral_analysis_report.txt">
+            📥 Скачать отчет (TXT)
+        </a>
+        
+        <p style="margin-top: 20px; opacity: 0.9; font-size: 0.9rem;">
+        Размер файла: 2.1 KB • Формат: Текстовый документ</p>
+    </div>
+    
+    <div class="footer-note">
+        <p><strong>Это не было настоящим исследованием.</strong></p>
+        <p>Все представленные данные сгенерированы алгоритмически. Каждый этап демонстрировал 
+        классические методы вовлечения пользователя в бессмысленную деятельность.</p>
+        <p>Цель — показать, как легко нас заставляют тратить время на псевдоценные задачи 
+        с помощью базовых психологических триггеров.</p>
+        <p style="margin-top: 30px; font-style: italic;">Следующий раз, когда вас попросят "пройти короткий тест" 
+        или "завершить простую задачу" — вспомните это ощущение.</p>
+    </div>
+
+    <script>
+        // Показываем "данные" сессии
+        document.getElementById('sessionDisplay').textContent = 
+            localStorage.getItem('sessionId') || Math.random().toString(36).substr(2, 6).toUpperCase();
+        
+        // Рассчитываем "затраченное время"
+        const startTime = parseInt(localStorage.getItem('study_start')) || Date.now();
+        const seconds = Math.floor((Date.now() - startTime) / 1000);
+        const minutes = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        document.getElementById('timeDisplay').textContent = 
+            `${minutes}:${secs.toString().padStart(2, '0')}`;
+        
+        // Финальное сообщение в консоль
+        console.log('%c═══════════════════════════════════════════════', 'color: #666');
+        console.log('%c ИССЛЕДОВАНИЕ ЗАВЕРШЕНО', 'color: #27ae60; font-weight: bold');
+        console.log(`%c Участник: ${document.getElementById('sessionDisplay').textContent}`, 'color: #666');
+        console.log(`%c Время сессии: ${minutes} мин ${secs} сек`, 'color: #666');
+        console.log('%c Цель достигнута: демонстрация когнитивных искажений', 'color: #666');
+        console.log('%c═══════════════════════════════════════════════', 'color: #666');
+    </script>
+</body>
+</html>

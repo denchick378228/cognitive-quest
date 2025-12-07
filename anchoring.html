@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фаза 1: Базовое тестирование</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 700px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+        .task {
+            background: #f8f8f8;
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 4px solid #2c3e50;
+        }
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        .next-link {
+            color: #2c3e50;
+            text-decoration: none;
+            border-bottom: 1px solid #2c3e50;
+            padding-bottom: 2px;
+        }
+        .next-link:hover {
+            border-bottom-width: 2px;
+        }
+        .hidden {
+            opacity: 0.3;
+            transition: opacity 0.5s;
+        }
+        .hidden:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <h1>Фаза 1: Калибровка восприятия</h1>
+    
+    <p>Перед основной частью исследования необходимо установить базовый уровень 
+    вашей внимательности к деталям.</p>
+    
+    <div class="task">
+        <h3>Задание 1.1: Поиск аномалии</h3>
+        <p>Ниже представлен фрагмент текста, имитирующий вывод системного лога. 
+        В нём присутствует <strong>одна смысловая несообразность</strong> — 
+        утверждение, противоречащее базовой логике протокола.</p>
+        
+        <pre style="background: #fff; padding: 20px; border: 1px solid #ddd; font-size: 0.9rem;">
+[INFO] Инициализация модуля наблюдения...
+[OK] Сенсоры активны | ID: 7a3f
+[DEBUG] Кэш очищен (2.1 MB освобождено)
+[INFO] Начало сбора данных...
+[OK] Первый пакет получен | Временная метка: 14:32:11.004
+<strong>[ERROR] Несуществующий протокол версии 9 применен успешно</strong>
+[INFO] Продолжение стандартной процедуры...
+[DEBUG] Проверка целостности...
+        </pre>
+        
+        <p>Введите номер строки с аномалией:</p>
+        <input type="text" id="answer" style="padding: 8px; width: 60px;">
+        <button onclick="checkAnswer()">Проверить</button>
+        
+        <p id="result" style="margin-top: 15px;"></p>
+    </div>
+    
+    <div class="task hidden">
+        <h3>Задание 1.2: Декодирование</h3>
+        <p>Ответ из предыдущего задания (строка <strong>6</strong>) является ключом 
+        к следующему шагу. Перейдите по адресу:</p>
+        <p><code>https://ваш-домен/<span id="dynamicPart">[строка_6_в_словесной_форме]</span>.html</code></p>
+        <p><small>Пример: если бы ответ был "3", следовало бы перейти на /three.html</small></p>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            const answer = document.getElementById('answer').value;
+            const result = document.getElementById('result');
+            
+            if (answer === '6') {
+                result.innerHTML = '<span style="color: #27ae60;">✓ Верно. Аномалия: "ошибка" не может быть "успешно применена".</span>';
+                document.querySelector('.hidden').style.opacity = '1';
+                document.getElementById('dynamicPart').textContent = 'six';
+                
+                // Автоматический переход через 5 секунд
+                setTimeout(() => {
+                    window.location.href = 'six.html';
+                }, 5000);
+            } else {
+                result.innerHTML = '<span style="color: #e74c3c;">✗ Неверно. Проанализируйте каждую строку на предмет логических противоречий.</span>';
+            }
+        }
+        
+        // Ловушка: если пользователь пытается угадать URL
+        console.log('%c[DEBUG] Правильный ответ: 6 (строка с логическим противоречием)', 'color: #999');
+    </script>
+</body>
+</html>

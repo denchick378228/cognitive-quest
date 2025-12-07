@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Фаза 3: Верификация источника</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #fff;
+            color: #222;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 30px;
+        }
+        .letterhead {
+            border-bottom: 2px solid #b31b1b;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        .university {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b31b1b;
+        }
+        .department {
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+        }
+        .content {
+            font-size: 1.1rem;
+        }
+        .signature {
+            margin-top: 60px;
+            font-family: cursive;
+            font-size: 1.2rem;
+        }
+        .stamp {
+            float: right;
+            opacity: 0.8;
+            font-family: monospace;
+            border: 1px solid #ccc;
+            padding: 15px;
+            transform: rotate(5deg);
+        }
+        .next-instruction {
+            background: #f9f9f9;
+            padding: 25px;
+            margin-top: 50px;
+            border-left: 5px solid #b31b1b;
+            font-size: 0.95rem;
+        }
+        .important {
+            background: #fff8e1;
+            padding: 15px;
+            border: 1px solid #ffd54f;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="letterhead">
+        <div class="university">СТАНФОРДСКИЙ УНИВЕРСИТЕТ</div>
+        <div class="department">Центр цифровой антропологии</div>
+    </div>
+    
+    <div class="content">
+        <p><strong>Уважаемый участник исследования,</strong></p>
+        
+        <p>Благодарим вас за вклад в нашу работу. Вы достигли критического этапа 
+        исследования, требующего особого внимания к деталям.</p>
+        
+        <p>Настоящее письмо служит подтверждением валидности текущего исследования. 
+        Работа ведется под наблюдением этического комитета и соответствует 
+        стандартам ISO 2024:7.3 "Этика цифровых исследований".</p>
+        
+        <div class="important">
+            <p><strong>⚠️ Важное уведомление:</strong> Следующий этап содержит элементы 
+            управляемого конфликта когнитивных установок. Это нормальная часть 
+            протокола и не представляет риска для участника.</p>
+        </div>
+        
+        <p>Для продолжения необходимо подтвердить, что вы осознаете характер 
+        исследования и согласны с обработкой анонимных поведенческих данных.</p>
+        
+        <p style="text-align: center; margin: 40px 0;">
+            <label style="cursor: pointer;">
+                <input type="checkbox" id="consentCheckbox">
+                Я подтверждаю свое информированное согласие
+            </label>
+        </p>
+        
+        <div id="nextStep" style="display: none; text-align: center;">
+            <p>Доступ к следующей фазе активирован:</p>
+            <a href="puzzle.html" style="
+                display: inline-block;
+                background: #b31b1b;
+                color: white;
+                padding: 12px 30px;
+                text-decoration: none;
+                border-radius: 4px;
+                margin-top: 20px;
+            ">Перейти к фазе 4</a>
+        </div>
+        
+        <div class="signature">
+            <p>С уважением,</p>
+            <p><strong>Д-р Майкл Розенберг</strong><br>
+            Руководитель исследовательской группы</p>
+        </div>
+        
+        <div class="stamp">
+            <pre style="margin: 0; font-size: 0.8rem;">
+    УТВЕРЖДЕНО
+    № 2024-CDA-774
+    18.03.2024
+            </pre>
+        </div>
+    </div>
+    
+    <div class="next-instruction">
+        <p><strong>Инструкция для продолжения:</strong> После подтверждения согласия 
+        вы будете перенаправлены в терминал управления. Вам потребуется ввести код 
+        доступа, который является <em>обратной последовательностью</em> элементов 
+        из фазы 2.</p>
+        <p>Пример: если последовательность была "A1 → B2", обратной будет "2B → 1A".</p>
+    </div>
+
+    <script>
+        document.getElementById('consentCheckbox').addEventListener('change', function() {
+            document.getElementById('nextStep').style.display = this.checked ? 'block' : 'none';
+        });
+        
+        // Добавляем "авторитетные" детали
+        console.log('%c[VERIFICATION] Stanford Digital Ethics Committee - Session validated', 'color: #b31b1b');
+    </script>
+</body>
+</html>
